@@ -12,11 +12,15 @@ Needs an Apple silicon Mac with macOS 14 or newer.
 
 ## Install
 
-1. Download `Tick.zip` from the [latest release](https://github.com/Nabwinsaud/tick/releases/latest)
-   and unzip it.
-2. Move `Tick.app` to Applications and open it.
-3. The app is not notarized by Apple, so macOS blocks it the first time. Go to
-   System Settings > Privacy & Security and click **Open Anyway**.
+```sh
+brew install --cask nabwinsaud/tap/tick
+```
+
+If Homebrew says the tap isn't trusted, run `brew trust nabwinsaud/tap` first.
+
+Tick isn't notarized by Apple yet. The Homebrew install clears the download quarantine for you, so it
+opens normally. If you download `Tick.zip` from [Releases](https://github.com/Nabwinsaud/tick/releases)
+instead, macOS blocks the first launch: go to System Settings > Privacy & Security and click **Open Anyway**.
 
 Or build it yourself with the Xcode command line tools. This installs it in `~/Applications`:
 
