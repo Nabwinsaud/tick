@@ -6,6 +6,7 @@ A tiny floating clock for macOS that stays on top of your apps.
 
 - The icon and colours follow the time of day: sunrise, day, sunset, night.
 - The glowing line fills up as the hour passes.
+- Each new minute sends a light once around the edge.
 - No Dock icon, no network access, no permissions needed.
 
 Needs an Apple silicon Mac with macOS 14 or newer.

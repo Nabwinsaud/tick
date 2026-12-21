@@ -35,6 +35,7 @@ struct ClockFace: View {
         CGSize(width: (seconds ? 170 : 136) * scale, height: 42 * scale)
     }
     static let uses12Hours = DateFormatter.dateFormat(fromTemplate: "j", options: 0, locale: .current)?.contains("a") ?? false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     let date: Date
     var scale = 1.0
     var seconds = false
@@ -75,6 +76,20 @@ struct ClockFace: View {
                 .stroke(gradient, style: StrokeStyle(lineWidth: 2, lineCap: .round))
                 .shadow(color: sky.colors[1].opacity(0.8), radius: 3)
                 .padding(2)
+                .animation(reduceMotion ? nil : .easeOut(duration: 1.6), value: minute)
+            // Each new minute sends a light once around the edge.
+            Color.clear.keyframeAnimator(initialValue: 0.0, trigger: reduceMotion ? 0 : minute) { view, lap in
+                view.overlay {
+                    HourTrack().trim(from: min(max(lap - 0.25, 0), 1), to: min(lap, 1))
+                        .stroke(.white.opacity(0.9), style: StrokeStyle(lineWidth: 2, lineCap: .round))
+                        .shadow(color: sky.colors[0], radius: 4)
+                        .padding(2)
+                        .opacity(lap > 0 && lap < 1.25 ? 1 : 0)
+                }
+            } keyframes: { _ in
+                MoveKeyframe(0)
+                CubicKeyframe(1.25, duration: 1.6)
+            }
         }
         .clipShape(Capsule())
     }
