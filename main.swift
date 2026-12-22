@@ -1,9 +1,12 @@
 import Carbon.HIToolbox
 import SwiftUI
 
-// Lets the clock be dragged by any part of it.
+// Lets the clock be dragged by any part of it. Starting the drag ourselves works on every macOS
+// version, unlike relying on isMovableByWindowBackground, which newer versions ignore for this view.
 final class DragView<Content: View>: NSHostingView<Content> {
-    override var mouseDownCanMoveWindow: Bool { true }
+    override func mouseDown(with event: NSEvent) {
+        window?.performDrag(with: event)
+    }
 }
 
 final class App: NSObject, NSApplicationDelegate {
@@ -15,7 +18,6 @@ final class App: NSObject, NSApplicationDelegate {
         panel.backgroundColor = .clear
         panel.isOpaque = false
         panel.hasShadow = true
-        panel.isMovableByWindowBackground = true
         panel.hidesOnDeactivate = false
         panel.level = .floating
         panel.collectionBehavior = [.canJoinAllSpaces, .stationary, .ignoresCycle, .fullScreenAuxiliary]
